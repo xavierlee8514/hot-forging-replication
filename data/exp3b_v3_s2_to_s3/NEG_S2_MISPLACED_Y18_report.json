@@ -1,0 +1,54 @@
+{
+  "case_id": "NEG_S2_MISPLACED_Y18",
+  "zero_deform_files_verified": true,
+  "preform_source": "S2_UP_clean.npz + S2_LO_clean.npz (pure CAD inner pocket)",
+  "design_inputs": {
+    "vol_scale": 1.0,
+    "vol_cad_cm3": 1343.53,
+    "rho_init_ratio": 1.0184,
+    "y_shift_mm": 18.0,
+    "dx_mm": 3.5,
+    "mass_scale": 600.0,
+    "gap_start_mm": 56.1
+  },
+  "wall_s": 1242.18,
+  "engine_8t_s": 1237.17,
+  "n_sph": 30771,
+  "starter_warn343_penetrations": 0,
+  "autonomous_flywheel": {
+    "flywheel_mass_mg": 1057.85,
+    "v_entry_mm_s": 550.0,
+    "v_bdc_mm_s": 116.43,
+    "gap_min_bdc_mm": 2.478,
+    "stalled_before_tend": false,
+    "ke_fly_entry_kj": 160.0,
+    "ke_fly_rem_at_gap6_kj": 59.81,
+    "fly_energy_spent_bdc_kj": 152.83,
+    "flywheel_energy_closure_err_pct": -2.639
+  },
+  "conservation_audit": {
+    "vol_drift_pct": -0.0659,
+    "mean_force_imbalance_pct": 0.9,
+    "true_billet_added_mass_pct": 0.1341,
+    "billet_ke_over_ie_bdc_pct": 0.103
+  },
+  "defect_signatures_at_gap6": {
+    "vtk_anim_evaluated": "NEG_S2_MISPLACED_Y18A022",
+    "vtk_gap_mm": 5.918,
+    "force_at_gap6_tf": 940.57,
+    "lateral_thrust_flat_p95_tf": 17.72,
+    "neg_y_boss_vol_cm3": 37.63,
+    "neg_y_boss_z_max_mm": 16.93,
+    "neg_y_boss_roof_clearance_mm": 19.89
+  },
+  "scrap_gate": {
+    "verdict": "REJECT_SCRAP",
+    "reasons": [
+      "BOSS_STARVATION(bossVol=37.6cm3, roofClear=19.9mm)",
+      "OVERWEIGHT_FLASH_CHOKE(F@6mm=941tf>700tf)",
+      "PRESS_ENERGY_STALL_RISK(KE_rem@6mm=59.8kJ<65kJ, gap_min=2.48mm)"
+    ]
+  },
+  "expected_label": "REJECT_SCRAP",
+  "correct_classification": true
+}

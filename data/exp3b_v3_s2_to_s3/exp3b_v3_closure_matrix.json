@@ -1,0 +1,96 @@
+{
+  "experiment": "RD_V2_EXP3B_V3_S2CAD_POSITIVE_NEGATIVE_CLOSURE",
+  "zero_deform_files_verified": true,
+  "total_wall_s": 4382.15,
+  "accuracy_correct": 4,
+  "total_cases": 4,
+  "cases": [
+    {
+      "case_id": "POS_S2_GOOD",
+      "expected": "PASS_TO_DEFORM",
+      "predicted": "PASS_TO_DEFORM",
+      "correct": true,
+      "wall_s": 866.46,
+      "vol_cm3": 1343.53,
+      "gap_start_mm": 46.6,
+      "gap_min_bdc_mm": 1.477,
+      "ke_rem_at_6mm_kj": 101.01,
+      "force_at_gap6_tf": 481.81,
+      "flat_p95_tf": 18.87,
+      "boss_vol_cm3": 72.22,
+      "boss_roof_clr_mm": 8.8,
+      "vol_drift_pct": -0.0525,
+      "imbalance_pct": 1.88,
+      "true_bil_addm_pct": 0.0308,
+      "reasons": []
+    },
+    {
+      "case_id": "NEG_S2_UNDERFILL_M18",
+      "expected": "REJECT_SCRAP",
+      "predicted": "REJECT_SCRAP",
+      "correct": true,
+      "wall_s": 645.71,
+      "vol_cm3": 1099.92,
+      "gap_start_mm": 52.6,
+      "gap_min_bdc_mm": 2.422,
+      "ke_rem_at_6mm_kj": 132.25,
+      "force_at_gap6_tf": 293.84,
+      "flat_p95_tf": 24.3,
+      "boss_vol_cm3": 38.41,
+      "boss_roof_clr_mm": 14.67,
+      "vol_drift_pct": -0.036,
+      "imbalance_pct": 3.34,
+      "true_bil_addm_pct": 0.0,
+      "reasons": [
+        "UNDERFILL_LOW_LOAD(F@6mm=294tf<400tf)",
+        "BOSS_STARVATION(bossVol=38.4cm3, roofClear=14.7mm)",
+        "ECCENTRIC_LATERAL_THRUST(Flat_p95=24.3tf>22tf)"
+      ]
+    },
+    {
+      "case_id": "NEG_S2_MISPLACED_Y18",
+      "expected": "REJECT_SCRAP",
+      "predicted": "REJECT_SCRAP",
+      "correct": true,
+      "wall_s": 1242.18,
+      "vol_cm3": 1343.53,
+      "gap_start_mm": 56.1,
+      "gap_min_bdc_mm": 2.478,
+      "ke_rem_at_6mm_kj": 59.81,
+      "force_at_gap6_tf": 940.57,
+      "flat_p95_tf": 17.72,
+      "boss_vol_cm3": 37.63,
+      "boss_roof_clr_mm": 19.89,
+      "vol_drift_pct": -0.0659,
+      "imbalance_pct": 0.9,
+      "true_bil_addm_pct": 0.1341,
+      "reasons": [
+        "BOSS_STARVATION(bossVol=37.6cm3, roofClear=19.9mm)",
+        "OVERWEIGHT_FLASH_CHOKE(F@6mm=941tf>700tf)",
+        "PRESS_ENERGY_STALL_RISK(KE_rem@6mm=59.8kJ<65kJ, gap_min=2.48mm)"
+      ]
+    },
+    {
+      "case_id": "NEG_S2_OVERWEIGHT_P22",
+      "expected": "REJECT_SCRAP",
+      "predicted": "REJECT_SCRAP",
+      "correct": true,
+      "wall_s": 1627.79,
+      "vol_cm3": 1636.56,
+      "gap_start_mm": 62.6,
+      "gap_min_bdc_mm": 3.79,
+      "ke_rem_at_6mm_kj": 33.82,
+      "force_at_gap6_tf": 865.02,
+      "flat_p95_tf": 12.35,
+      "boss_vol_cm3": 122.12,
+      "boss_roof_clr_mm": 0.79,
+      "vol_drift_pct": -0.0673,
+      "imbalance_pct": 1.24,
+      "true_bil_addm_pct": 0.0791,
+      "reasons": [
+        "OVERWEIGHT_FLASH_CHOKE(F@6mm=865tf>700tf)",
+        "PRESS_ENERGY_STALL_RISK(KE_rem@6mm=33.8kJ<65kJ, gap_min=3.79mm)"
+      ]
+    }
+  ]
+}

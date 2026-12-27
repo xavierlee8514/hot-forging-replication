@@ -1,0 +1,10 @@
+{
+  "stage_mode": "preform",
+  "eval_gap_mm": 6.0,
+  "cavity_ref_vol_mm3": 1344500.0,
+  "min_load_ratio": 0.14,
+  "max_load_ratio": 0.36,
+  "max_gap_bdc_excess_mm": 0.5,
+  "lateral_diag_ratio": 0.015,
+  "enforce_lateral_hard_gate": false
+}

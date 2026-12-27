@@ -1,0 +1,20 @@
+{
+  "name": "PART_S3_TET4",
+  "formulation": "ANP_TETRA4_HALF",
+  "n_nodes": 10175,
+  "n_tets": 45388,
+  "n_neg_fixed": 0,
+  "sym_nodes": 309,
+  "n_up_tris": 13262,
+  "n_lo_tris": 12549,
+  "vol_half_mm3": 692451.98,
+  "gap_start_mm": 22.5,
+  "gap_end_mm": 1.459522,
+  "stroke_mm": 21.0405,
+  "mass_scale": 400.0,
+  "dt_min_s": 5e-06,
+  "temp_c": 1040.0,
+  "fric": 0.17,
+  "gapmin_mm": 0.25,
+  "t_run_s": 0.055
+}

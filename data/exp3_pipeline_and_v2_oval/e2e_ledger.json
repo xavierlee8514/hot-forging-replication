@@ -1,0 +1,59 @@
+{
+  "experiment": "RD_V2_EXP3_E2E_PIPELINE",
+  "local_measured_wall_s": 750.192,
+  "single_source_yaml": "REDACTED",
+  "stage1_summary": {
+    "wall_s": 2.0805,
+    "passed": 3,
+    "total": 10,
+    "top1": "C01_PART_NOMINAL"
+  },
+  "stage2_summary": {
+    "wall_s_total": 747.651,
+    "engine_8t_s": 743.1,
+    "status": "CONDITIONAL_OR_FAIL",
+    "mape_6_to_18mm_pct": 13.79,
+    "mean_force_imbalance_pct": 1.11,
+    "vol_drift_pct": -0.074,
+    "ke_over_ie_end_pct": 0.318,
+    "max_die_ke_kj": 0.00065,
+    "v_end_mm_s": 356.75,
+    "nodal_dt_added_mass_pct": 0.5513,
+    "true_thermo_energy_residual_pct": -0.3492,
+    "final_cycles": 9711
+  },
+  "stage3_summary": {
+    "wall_s_total": 0.45,
+    "fast_db_audit_status": "PASS",
+    "fast_db_audit_cli_wall_s": 3.861,
+    "deform_cloud_executed_now": false,
+    "fast_db_audit_steps": 10,
+    "fast_db_audit_rss_mib": 88.42578125
+  },
+  "honest_speedup_scenarios": {
+    "campaign_10_candidates": {
+      "n_candidates": 10,
+      "k_promoted_to_sph": 3,
+      "pure_deform_baseline_min": 1150.0,
+      "funnel_3stage_min": 134.7,
+      "honest_speedup_x": 8.54,
+      "cloud_cost_reduction_note": "DEFORM runs reduced from 10 -> 1 (local SPH cost = ¥0)"
+    },
+    "campaign_20_candidates": {
+      "n_candidates": 20,
+      "k_promoted_to_sph": 6,
+      "pure_deform_baseline_min": 2300.0,
+      "funnel_3stage_min": 172.1,
+      "honest_speedup_x": 13.36,
+      "cloud_cost_reduction_note": "DEFORM runs reduced from 20 -> 1 (local SPH cost = ¥0)"
+    },
+    "campaign_100_candidates": {
+      "n_candidates": 100,
+      "k_promoted_to_sph": 8,
+      "pure_deform_baseline_min": 11500.0,
+      "funnel_3stage_min": 197.3,
+      "honest_speedup_x": 58.27,
+      "cloud_cost_reduction_note": "DEFORM runs reduced from 100 -> 1 (local SPH cost = ¥0)"
+    }
+  }
+}

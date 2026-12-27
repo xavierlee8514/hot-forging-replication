@@ -1,0 +1,50 @@
+{
+  "case_id": "POS_S2_GOOD",
+  "zero_deform_files_verified": true,
+  "preform_source": "S2_UP_clean.npz + S2_LO_clean.npz (pure CAD inner pocket)",
+  "design_inputs": {
+    "vol_scale": 1.0,
+    "vol_cad_cm3": 1343.53,
+    "rho_init_ratio": 1.0184,
+    "y_shift_mm": 0.0,
+    "dx_mm": 3.5,
+    "mass_scale": 600.0,
+    "gap_start_mm": 46.6
+  },
+  "wall_s": 866.46,
+  "engine_8t_s": 861.12,
+  "n_sph": 30771,
+  "starter_warn343_penetrations": 0,
+  "autonomous_flywheel": {
+    "flywheel_mass_mg": 1057.85,
+    "v_entry_mm_s": 550.0,
+    "v_bdc_mm_s": 381.68,
+    "gap_min_bdc_mm": 1.477,
+    "stalled_before_tend": false,
+    "ke_fly_entry_kj": 160.0,
+    "ke_fly_rem_at_gap6_kj": 101.01,
+    "fly_energy_spent_bdc_kj": 82.95,
+    "flywheel_energy_closure_err_pct": -0.437
+  },
+  "conservation_audit": {
+    "vol_drift_pct": -0.0525,
+    "mean_force_imbalance_pct": 1.88,
+    "true_billet_added_mass_pct": 0.0308,
+    "billet_ke_over_ie_bdc_pct": 0.334
+  },
+  "defect_signatures_at_gap6": {
+    "vtk_anim_evaluated": "POS_S2_GOODA022",
+    "vtk_gap_mm": 5.914,
+    "force_at_gap6_tf": 481.81,
+    "lateral_thrust_flat_p95_tf": 18.87,
+    "neg_y_boss_vol_cm3": 72.22,
+    "neg_y_boss_z_max_mm": 28.01,
+    "neg_y_boss_roof_clearance_mm": 8.8
+  },
+  "scrap_gate": {
+    "verdict": "PASS_TO_DEFORM",
+    "reasons": []
+  },
+  "expected_label": "PASS_TO_DEFORM",
+  "correct_classification": true
+}

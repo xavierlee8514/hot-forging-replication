@@ -1,0 +1,53 @@
+{
+  "case_id": "NEG_S2_OVERWEIGHT_P22",
+  "zero_deform_files_verified": true,
+  "preform_source": "S2_UP_clean.npz + S2_LO_clean.npz (pure CAD inner pocket)",
+  "design_inputs": {
+    "vol_scale": 1.22,
+    "vol_cad_cm3": 1636.56,
+    "rho_init_ratio": 0.9942,
+    "y_shift_mm": 0.0,
+    "dx_mm": 3.5,
+    "mass_scale": 600.0,
+    "gap_start_mm": 62.6
+  },
+  "wall_s": 1627.79,
+  "engine_8t_s": 1621.87,
+  "n_sph": 38392,
+  "starter_warn343_penetrations": 0,
+  "autonomous_flywheel": {
+    "flywheel_mass_mg": 1057.85,
+    "v_entry_mm_s": 550.0,
+    "v_bdc_mm_s": 147.93,
+    "gap_min_bdc_mm": 3.79,
+    "stalled_before_tend": false,
+    "ke_fly_entry_kj": 160.0,
+    "ke_fly_rem_at_gap6_kj": 33.82,
+    "fly_energy_spent_bdc_kj": 148.43,
+    "flywheel_energy_closure_err_pct": -0.559
+  },
+  "conservation_audit": {
+    "vol_drift_pct": -0.0673,
+    "mean_force_imbalance_pct": 1.24,
+    "true_billet_added_mass_pct": 0.0791,
+    "billet_ke_over_ie_bdc_pct": 0.052
+  },
+  "defect_signatures_at_gap6": {
+    "vtk_anim_evaluated": "NEG_S2_OVERWEIGHT_P22A023",
+    "vtk_gap_mm": 5.914,
+    "force_at_gap6_tf": 865.02,
+    "lateral_thrust_flat_p95_tf": 12.35,
+    "neg_y_boss_vol_cm3": 122.12,
+    "neg_y_boss_z_max_mm": 36.02,
+    "neg_y_boss_roof_clearance_mm": 0.79
+  },
+  "scrap_gate": {
+    "verdict": "REJECT_SCRAP",
+    "reasons": [
+      "OVERWEIGHT_FLASH_CHOKE(F@6mm=865tf>700tf)",
+      "PRESS_ENERGY_STALL_RISK(KE_rem@6mm=33.8kJ<65kJ, gap_min=3.79mm)"
+    ]
+  },
+  "expected_label": "REJECT_SCRAP",
+  "correct_classification": true
+}

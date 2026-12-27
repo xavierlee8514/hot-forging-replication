@@ -1,0 +1,17 @@
+{
+  "source": "EXP2-OPENCOURANT-FINAL-VERDICT.md",
+  "values": [
+    397,
+    1.94,
+    1548.16,
+    4.79,
+    17.71
+  ],
+  "engine_s": [
+    196.7,
+    81.73,
+    43.63,
+    32.72
+  ],
+  "reference_gap_mm": 1.4595
+}

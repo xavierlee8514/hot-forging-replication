@@ -1,0 +1,52 @@
+{
+  "gate": "RD_PREFLIGHT_GATE",
+  "verdict": "PREFLIGHT_PASS",
+  "script_audit": {
+    "script": "run_s1_to_s2_preform_closure.py",
+    "oracle_leakage_hits": [],
+    "mesh_dependent_gate_hits": [],
+    "pass": true
+  },
+  "suite_audit": {
+    "cases_checked": 4,
+    "all_pass": true,
+    "cases": [
+      {
+        "case": "NEG_S1_NO_BEND_STRAIGHT",
+        "errors": 0,
+        "warn343_penetrations": 0,
+        "incompat_bc": false,
+        "sph_order_1": true,
+        "autonomous_flywheel": true,
+        "pass": true
+      },
+      {
+        "case": "NEG_S1_OVERWEIGHT_P22",
+        "errors": 0,
+        "warn343_penetrations": 0,
+        "incompat_bc": false,
+        "sph_order_1": true,
+        "autonomous_flywheel": true,
+        "pass": true
+      },
+      {
+        "case": "NEG_S1_UNDERFILL_M18",
+        "errors": 0,
+        "warn343_penetrations": 0,
+        "incompat_bc": false,
+        "sph_order_1": true,
+        "autonomous_flywheel": true,
+        "pass": true
+      },
+      {
+        "case": "POS_S1_VBAR_GOOD",
+        "errors": 0,
+        "warn343_penetrations": 0,
+        "incompat_bc": false,
+        "sph_order_1": true,
+        "autonomous_flywheel": true,
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "POS_S1_VBAR_GOOD",
+  "stage": "L1-SPH",
+  "zero_oracle_verified": true,
+  "wall_s": 1027.89,
+  "metrics": {
+    "rho_init_ratio": 1.0055,
+    "starter_warn343_penetrations": 0,
+    "vol_drift_pct": -0.0386,
+    "true_billet_added_mass_pct": 0.003,
+    "mean_force_imbalance_pct": 0.64,
+    "flywheel_energy_closure_err_pct": -0.235,
+    "billet_ke_over_ie_bdc_pct": 0.214,
+    "gap_min_bdc_mm": 2.9,
+    "vtk_gap_mm": 4.899,
+    "force_at_eval_gap_tf": 364.71,
+    "ke_fly_rem_at_eval_gap_kj": 61.31,
+    "lateral_thrust_flat_p95_tf": 2.44,
+    "regions": {
+      "neg_y_stem": {
+        "vol_cm3": 158.87,
+        "vol_frac_of_cavity": 0.1182,
+        "roof_clearance_mm": 4.75,
+        "roof_clearance_ratio": 0.1472
+      },
+      "pos_x_arm": {
+        "vol_cm3": 157.22,
+        "vol_frac_of_cavity": 0.1169,
+        "roof_clearance_mm": 0.6,
+        "roof_clearance_ratio": 0.0183
+      },
+      "neg_x_arm": {
+        "vol_cm3": 155.93,
+        "vol_frac_of_cavity": 0.116,
+        "roof_clearance_mm": 0.6,
+        "roof_clearance_ratio": 0.0184
+      }
+    }
+  },
+  "gate": {
+    "verdict": "REJECT_SCRAP",
+    "conservation_pass": true,
+    "conservation_failures": [],
+    "reasons": [
+      "PRESS_ENERGY_STALL_RISK(KE_rem/E_max=0.383<0.450, gap_bdc=2.90mm)"
+    ],
+    "advisories": [],
+    "dimensionless_ratios": {
+      "force_over_rated": 0.2279,
+      "ke_rem_over_emax": 0.3832,
+      "lateral_over_rated": 0.00152
+    }
+  },
+  "expected_label": "PASS_TO_DEFORM",
+  "correct_classification": false
+}

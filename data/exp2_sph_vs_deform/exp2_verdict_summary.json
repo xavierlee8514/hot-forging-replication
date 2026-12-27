@@ -1,0 +1,70 @@
+{
+  "source": "EXP2-OPENCOURANT-FINAL-VERDICT.md",
+  "source_location": "Opening benchmark and section 2.1, three local runs in Table 2 order",
+  "date": "2026-12-25",
+  "runs": [
+    {
+      "run_id": "run_dx45_ms2500",
+      "wall_8t_s": 106.1,
+      "busy_cores": 5.28,
+      "peak_ram_mb": 259
+    },
+    {
+      "run_id": "run_tet4_ms400",
+      "wall_8t_s": 67.2,
+      "busy_cores": 5.24,
+      "peak_ram_mb": 318
+    },
+    {
+      "run_id": "run_sph_dx30_ms800_exact",
+      "wall_8t_s": 962.7,
+      "busy_cores": 6.63,
+      "peak_ram_mb": 397
+    }
+  ],
+  "deform_gold": {
+    "stage": "Warm-entry S3 finish",
+    "peak_load_tf": 1548.16,
+    "work_kj": 147.54,
+    "fill_pct": 99.42,
+    "terminal_gap_mm": 1.4595
+  },
+  "reported_mape_pct": 1.94,
+  "paired_reference": "stage2_sph_report.json: gold_comparison_table.deform_gold_tf",
+  "paired_replay": "exp2_paired_comparison.csv",
+  "deform_samples": [
+    {
+      "gap_mm": 18.0,
+      "deform_gold_tf": 287.05
+    },
+    {
+      "gap_mm": 16.0,
+      "deform_gold_tf": 315.17
+    },
+    {
+      "gap_mm": 14.0,
+      "deform_gold_tf": 347.34
+    },
+    {
+      "gap_mm": 12.0,
+      "deform_gold_tf": 423.25
+    },
+    {
+      "gap_mm": 10.0,
+      "deform_gold_tf": 468.32
+    },
+    {
+      "gap_mm": 8.0,
+      "deform_gold_tf": 508.69
+    },
+    {
+      "gap_mm": 6.0,
+      "deform_gold_tf": 578.09
+    },
+    {
+      "gap_mm": 5.1,
+      "deform_gold_tf": 648.27
+    }
+  ],
+  "reported_mape_basis": "Historical verdict. The source does not specify sampling density."
+}

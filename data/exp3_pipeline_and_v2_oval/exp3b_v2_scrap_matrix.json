@@ -1,0 +1,70 @@
+{
+  "experiment": "RD_V2_EXP3B_V2_ZERO_DEFORM_4CASE_MATRIX",
+  "zero_deform_files_verified": true,
+  "cases": [
+    {
+      "case_id": "CASE_A_GOOD_PREFORM",
+      "vol_cm3": 1384.9,
+      "y_shift_mm": 0.0,
+      "verdict": "REJECT_SCRAP",
+      "gap_bdc_mm": 9.663,
+      "stalled": false,
+      "peak_or_gap6_force_tf": 1255.14,
+      "flat_p95_tf": 11.55,
+      "boss_vol_cm3": 165.57,
+      "boss_roof_clr_mm": 24.2,
+      "ke_rem_kj": 0.31,
+      "vol_drift_pct": -0.0585,
+      "true_bil_addm_pct": 0.0271,
+      "wall_s": 1146.98
+    },
+    {
+      "case_id": "CASE_B_SCRAP_UNDERFILL_M18",
+      "vol_cm3": 1135.62,
+      "y_shift_mm": 0.0,
+      "verdict": "REJECT_SCRAP",
+      "gap_bdc_mm": 7.574,
+      "stalled": false,
+      "peak_or_gap6_force_tf": 1552.05,
+      "flat_p95_tf": 10.44,
+      "boss_vol_cm3": 105.56,
+      "boss_roof_clr_mm": 24.33,
+      "ke_rem_kj": 19.82,
+      "vol_drift_pct": -0.0684,
+      "true_bil_addm_pct": 0.0272,
+      "wall_s": 839.33
+    },
+    {
+      "case_id": "CASE_C_SCRAP_MISPLACED_Y18",
+      "vol_cm3": 1384.9,
+      "y_shift_mm": 18.0,
+      "verdict": "REJECT_SCRAP",
+      "gap_bdc_mm": 7.437,
+      "stalled": false,
+      "peak_or_gap6_force_tf": 1514.7,
+      "flat_p95_tf": 15.77,
+      "boss_vol_cm3": 58.45,
+      "boss_roof_clr_mm": 25.56,
+      "ke_rem_kj": 1.05,
+      "vol_drift_pct": -0.0662,
+      "true_bil_addm_pct": 0.04,
+      "wall_s": 1113.1
+    },
+    {
+      "case_id": "CASE_D_SCRAP_OVERWEIGHT_P22",
+      "vol_cm3": 1689.58,
+      "y_shift_mm": 0.0,
+      "verdict": "REJECT_SCRAP",
+      "gap_bdc_mm": 13.832,
+      "stalled": false,
+      "peak_or_gap6_force_tf": 1088.78,
+      "flat_p95_tf": 9.26,
+      "boss_vol_cm3": 233.2,
+      "boss_roof_clr_mm": 23.7,
+      "ke_rem_kj": 4.86,
+      "vol_drift_pct": -0.0531,
+      "true_bil_addm_pct": 0.021,
+      "wall_s": 1200.0
+    }
+  ]
+}

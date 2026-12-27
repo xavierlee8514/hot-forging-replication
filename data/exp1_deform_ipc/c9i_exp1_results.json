@@ -1,0 +1,1489 @@
+{
+  "meta": {
+    "max_steps": 3,
+    "timeout_s": 300,
+    "physical_cpus": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ]
+  },
+  "trials": [
+    {
+      "trial": "B0_Part_4P_Baseline",
+      "cores": 4,
+      "cpus": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "partial": true,
+      "pm": false,
+      "shm_mb": 52,
+      "key_info": {
+        "orig_nstep": 21,
+        "used_nstep": 3,
+        "tets_obj1": 53635
+      },
+      "wall_s": 300.0332,
+      "returncode": null,
+      "timed_out": true,
+      "job_cpu_s": 136.6094,
+      "job_avg_busy_cores": 0.455,
+      "job_total_procs": 196,
+      "total_io_read_mb": 595.25,
+      "total_io_write_mb": 420.26,
+      "deform_logs": {
+        "fem_s": 101,
+        "fem_runs": [
+          30,
+          32,
+          19,
+          20
+        ],
+        "remesh_s": 131,
+        "remesh_runs": [
+          32,
+          33,
+          34,
+          32
+        ],
+        "remesh_count": 4,
+        "remesh_steps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observed_mpi_ranks": [],
+        "solving_time_sum_s": 0,
+        "solving_iter_lines": 0,
+        "positive_steps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "step_count": 4,
+        "pm_fallback_count": 0,
+        "normal_stop": true,
+        "mpi_errors": []
+      },
+      "physics": {
+        "timed_out": true
+      },
+      "modules": {
+        "DEF_SIM_64.EXE": {
+          "total_procs": 5,
+          "total_cpu_s": 67.3281,
+          "total_read_mb": 65.42,
+          "total_write_mb": 86.51,
+          "peak_rss_mib": 827.8,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 26.6702,
+              "wave_cpu_s": 15.7969,
+              "avg_busy_cores": 0.592
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 28.9826,
+              "wave_cpu_s": 25.7188,
+              "avg_busy_cores": 0.887
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 16.4032,
+              "wave_cpu_s": 12.4062,
+              "avg_busy_cores": 0.756
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 16.8867,
+              "wave_cpu_s": 12.8906,
+              "avg_busy_cores": 0.763
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.4913,
+              "wave_cpu_s": 0.5156,
+              "avg_busy_cores": 0.346
+            }
+          ]
+        },
+        "DEF_AMG_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 19.6094,
+          "total_read_mb": 98.1,
+          "total_write_mb": 12.32,
+          "peak_rss_mib": 404.9,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.5238,
+              "wave_cpu_s": 4.8906,
+              "avg_busy_cores": 0.391
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.6261,
+              "wave_cpu_s": 5.0469,
+              "avg_busy_cores": 0.4
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.9899,
+              "wave_cpu_s": 4.8281,
+              "avg_busy_cores": 0.372
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 13.0053,
+              "wave_cpu_s": 4.8438,
+              "avg_busy_cores": 0.372
+            }
+          ]
+        },
+        "DEF_REM_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 7.6406,
+          "total_read_mb": 82.47,
+          "total_write_mb": 115.83,
+          "peak_rss_mib": 105.9,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 5.025,
+              "wave_cpu_s": 2.0156,
+              "avg_busy_cores": 0.401
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 5.0428,
+              "wave_cpu_s": 2.0,
+              "avg_busy_cores": 0.397
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 5.8837,
+              "wave_cpu_s": 1.8125,
+              "avg_busy_cores": 0.308
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.8446,
+              "wave_cpu_s": 1.8125,
+              "avg_busy_cores": 0.374
+            }
+          ]
+        },
+        "CHK_VOL_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 13.3124,
+          "total_read_mb": 71.84,
+          "total_write_mb": 13.36,
+          "peak_rss_mib": 372.6,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.4731,
+              "wave_cpu_s": 3.4062,
+              "avg_busy_cores": 0.981
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.527,
+              "wave_cpu_s": 3.5156,
+              "avg_busy_cores": 0.997
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.197,
+              "wave_cpu_s": 3.1875,
+              "avg_busy_cores": 0.997
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.2063,
+              "wave_cpu_s": 3.2031,
+              "avg_busy_cores": 0.999
+            }
+          ]
+        },
+        "DEF_MESH3D_64.EXE": {
+          "total_procs": 8,
+          "total_cpu_s": 18.7657,
+          "total_read_mb": 6.32,
+          "total_write_mb": 21.86,
+          "peak_rss_mib": 49.9,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2983,
+              "wave_cpu_s": 0.2969,
+              "avg_busy_cores": 0.995
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.0631,
+              "wave_cpu_s": 3.9688,
+              "avg_busy_cores": 0.977
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2813,
+              "wave_cpu_s": 0.2656,
+              "avg_busy_cores": 0.944
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.1592,
+              "wave_cpu_s": 4.0938,
+              "avg_busy_cores": 0.984
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3157,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.99
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.8131,
+              "wave_cpu_s": 4.7812,
+              "avg_busy_cores": 0.993
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3155,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.99
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.7959,
+              "wave_cpu_s": 4.7344,
+              "avg_busy_cores": 0.987
+            }
+          ]
+        },
+        "DEF_PRE_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 4.828,
+          "total_read_mb": 185.18,
+          "total_write_mb": 51.48,
+          "peak_rss_mib": 143.7,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.4426,
+              "wave_cpu_s": 1.2656,
+              "avg_busy_cores": 0.877
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2983,
+              "wave_cpu_s": 1.25,
+              "avg_busy_cores": 0.963
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2048,
+              "wave_cpu_s": 1.1562,
+              "avg_busy_cores": 0.96
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2043,
+              "wave_cpu_s": 1.1562,
+              "avg_busy_cores": 0.96
+            }
+          ]
+        },
+        "AMG_DXT_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 2.297,
+          "total_read_mb": 69.11,
+          "total_write_mb": 97.58,
+          "peak_rss_mib": 72.8,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.2232,
+              "wave_cpu_s": 0.5938,
+              "avg_busy_cores": 0.141
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9631,
+              "wave_cpu_s": 0.5938,
+              "avg_busy_cores": 0.12
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9628,
+              "wave_cpu_s": 0.5625,
+              "avg_busy_cores": 0.113
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9505,
+              "wave_cpu_s": 0.5469,
+              "avg_busy_cores": 0.11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "trial": "B1_Part_2P_Baseline",
+      "cores": 2,
+      "cpus": [
+        0,
+        2
+      ],
+      "partial": true,
+      "pm": false,
+      "shm_mb": 52,
+      "key_info": {
+        "orig_nstep": 21,
+        "used_nstep": 3,
+        "tets_obj1": 53635
+      },
+      "wall_s": 300.0414,
+      "returncode": null,
+      "timed_out": true,
+      "job_cpu_s": 138.1094,
+      "job_avg_busy_cores": 0.46,
+      "job_total_procs": 196,
+      "total_io_read_mb": 599.33,
+      "total_io_write_mb": 420.26,
+      "deform_logs": {
+        "fem_s": 100,
+        "fem_runs": [
+          28,
+          33,
+          20,
+          19
+        ],
+        "remesh_s": 132,
+        "remesh_runs": [
+          34,
+          32,
+          34,
+          32
+        ],
+        "remesh_count": 4,
+        "remesh_steps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "observed_mpi_ranks": [],
+        "solving_time_sum_s": 0,
+        "solving_iter_lines": 0,
+        "positive_steps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "step_count": 4,
+        "pm_fallback_count": 0,
+        "normal_stop": true,
+        "mpi_errors": []
+      },
+      "physics": {
+        "timed_out": true
+      },
+      "modules": {
+        "DEF_SIM_64.EXE": {
+          "total_procs": 5,
+          "total_cpu_s": 68.5001,
+          "total_read_mb": 65.42,
+          "total_write_mb": 86.51,
+          "peak_rss_mib": 739.6,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 24.7989,
+              "wave_cpu_s": 16.1094,
+              "avg_busy_cores": 0.65
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 29.0028,
+              "wave_cpu_s": 25.9688,
+              "avg_busy_cores": 0.895
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 16.4249,
+              "wave_cpu_s": 12.3594,
+              "avg_busy_cores": 0.752
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 16.2625,
+              "wave_cpu_s": 13.2656,
+              "avg_busy_cores": 0.816
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.8375,
+              "wave_cpu_s": 0.7969,
+              "avg_busy_cores": 0.434
+            }
+          ]
+        },
+        "DEF_AMG_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 19.8126,
+          "total_read_mb": 98.1,
+          "total_write_mb": 12.32,
+          "peak_rss_mib": 361.4,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.3658,
+              "wave_cpu_s": 4.9688,
+              "avg_busy_cores": 0.402
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.6455,
+              "wave_cpu_s": 5.125,
+              "avg_busy_cores": 0.405
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.9881,
+              "wave_cpu_s": 4.7969,
+              "avg_busy_cores": 0.369
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.989,
+              "wave_cpu_s": 4.9219,
+              "avg_busy_cores": 0.379
+            }
+          ]
+        },
+        "DEF_REM_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 7.7031,
+          "total_read_mb": 82.47,
+          "total_write_mb": 115.83,
+          "peak_rss_mib": 100.6,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 7.0811,
+              "wave_cpu_s": 2.0,
+              "avg_busy_cores": 0.282
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 5.0456,
+              "wave_cpu_s": 1.9844,
+              "avg_busy_cores": 0.393
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 6.9354,
+              "wave_cpu_s": 1.8906,
+              "avg_busy_cores": 0.273
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.8698,
+              "wave_cpu_s": 1.8281,
+              "avg_busy_cores": 0.375
+            }
+          ]
+        },
+        "CHK_VOL_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 13.4219,
+          "total_read_mb": 71.84,
+          "total_write_mb": 13.36,
+          "peak_rss_mib": 368.1,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.4615,
+              "wave_cpu_s": 3.4375,
+              "avg_busy_cores": 0.993
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.5586,
+              "wave_cpu_s": 3.5625,
+              "avg_busy_cores": 1.001
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.2139,
+              "wave_cpu_s": 3.2031,
+              "avg_busy_cores": 0.997
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.2196,
+              "wave_cpu_s": 3.2188,
+              "avg_busy_cores": 1.0
+            }
+          ]
+        },
+        "DEF_MESH3D_64.EXE": {
+          "total_procs": 8,
+          "total_cpu_s": 18.8282,
+          "total_read_mb": 6.32,
+          "total_write_mb": 21.86,
+          "peak_rss_mib": 49.6,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2763,
+              "wave_cpu_s": 0.2656,
+              "avg_busy_cores": 0.961
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.0208,
+              "wave_cpu_s": 3.9844,
+              "avg_busy_cores": 0.991
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2801,
+              "wave_cpu_s": 0.2969,
+              "avg_busy_cores": 1.06
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.1074,
+              "wave_cpu_s": 4.1094,
+              "avg_busy_cores": 1.0
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.317,
+              "wave_cpu_s": 0.3438,
+              "avg_busy_cores": 1.085
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.7976,
+              "wave_cpu_s": 4.8125,
+              "avg_busy_cores": 1.003
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.316,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.989
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.7321,
+              "wave_cpu_s": 4.7031,
+              "avg_busy_cores": 0.994
+            }
+          ]
+        },
+        "DEF_PRE_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 4.7812,
+          "total_read_mb": 185.18,
+          "total_write_mb": 51.48,
+          "peak_rss_mib": 124.6,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2964,
+              "wave_cpu_s": 1.25,
+              "avg_busy_cores": 0.964
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2995,
+              "wave_cpu_s": 1.25,
+              "avg_busy_cores": 0.962
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2139,
+              "wave_cpu_s": 1.125,
+              "avg_busy_cores": 0.927
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2033,
+              "wave_cpu_s": 1.1562,
+              "avg_busy_cores": 0.961
+            }
+          ]
+        },
+        "AMG_DXT_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 2.2344,
+          "total_read_mb": 69.11,
+          "total_write_mb": 97.58,
+          "peak_rss_mib": 67.7,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9303,
+              "wave_cpu_s": 0.5625,
+              "avg_busy_cores": 0.114
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9362,
+              "wave_cpu_s": 0.5781,
+              "avg_busy_cores": 0.117
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9541,
+              "wave_cpu_s": 0.5469,
+              "avg_busy_cores": 0.11
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9473,
+              "wave_cpu_s": 0.5469,
+              "avg_busy_cores": 0.111
+            }
+          ]
+        }
+      }
+    },
+    {
+      "trial": "B2_Full_2P_PMOff",
+      "cores": 2,
+      "cpus": [
+        0,
+        2
+      ],
+      "partial": false,
+      "pm": false,
+      "shm_mb": 52,
+      "key_info": {
+        "orig_nstep": 21,
+        "used_nstep": 3,
+        "tets_obj1": 53635
+      },
+      "wall_s": 300.0521,
+      "returncode": null,
+      "timed_out": true,
+      "job_cpu_s": 258.4688,
+      "job_avg_busy_cores": 0.861,
+      "job_total_procs": 222,
+      "total_io_read_mb": 668.15,
+      "total_io_write_mb": 452.54,
+      "deform_logs": {
+        "fem_s": 101,
+        "fem_runs": [
+          24,
+          28,
+          16,
+          33
+        ],
+        "remesh_s": 125,
+        "remesh_runs": [
+          32,
+          32,
+          31,
+          30
+        ],
+        "remesh_count": 4,
+        "remesh_steps": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "observed_mpi_ranks": [
+          2
+        ],
+        "solving_time_sum_s": 0,
+        "solving_iter_lines": 0,
+        "positive_steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "step_count": 6,
+        "pm_fallback_count": 0,
+        "normal_stop": true,
+        "mpi_errors": []
+      },
+      "physics": {
+        "timed_out": true
+      },
+      "modules": {
+        "DEF_SIM_64.EXE": {
+          "total_procs": 10,
+          "total_cpu_s": 170.0782,
+          "total_read_mb": 65.39,
+          "total_write_mb": 119.1,
+          "peak_rss_mib": 765.5,
+          "waves": [
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.004,
+              "wave_wall_s": 20.5591,
+              "wave_cpu_s": 32.5469,
+              "avg_busy_cores": 1.583
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0036,
+              "wave_wall_s": 24.7453,
+              "wave_cpu_s": 45.4844,
+              "avg_busy_cores": 1.838
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0037,
+              "wave_wall_s": 12.6594,
+              "wave_cpu_s": 22.3594,
+              "avg_busy_cores": 1.766
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0038,
+              "wave_wall_s": 29.9803,
+              "wave_cpu_s": 54.875,
+              "avg_busy_cores": 1.83
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0037,
+              "wave_wall_s": 7.967,
+              "wave_cpu_s": 14.8125,
+              "avg_busy_cores": 1.859
+            }
+          ]
+        },
+        "DEF_AMG_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 20.0468,
+          "total_read_mb": 98.09,
+          "total_write_mb": 12.35,
+          "peak_rss_mib": 404.2,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.5769,
+              "wave_cpu_s": 5.0,
+              "avg_busy_cores": 0.398
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.6267,
+              "wave_cpu_s": 5.125,
+              "avg_busy_cores": 0.406
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.99,
+              "wave_cpu_s": 4.8906,
+              "avg_busy_cores": 0.376
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.2059,
+              "wave_cpu_s": 5.0312,
+              "avg_busy_cores": 0.412
+            }
+          ]
+        },
+        "DEF_REM_64.EXE": {
+          "total_procs": 8,
+          "total_cpu_s": 14.8593,
+          "total_read_mb": 151.53,
+          "total_write_mb": 115.66,
+          "peak_rss_mib": 107.0,
+          "waves": [
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0036,
+              "wave_wall_s": 4.439,
+              "wave_cpu_s": 3.8125,
+              "avg_busy_cores": 0.859
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0036,
+              "wave_wall_s": 4.4649,
+              "wave_cpu_s": 3.8437,
+              "avg_busy_cores": 0.861
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0034,
+              "wave_wall_s": 4.3594,
+              "wave_cpu_s": 3.6407,
+              "avg_busy_cores": 0.835
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0036,
+              "wave_wall_s": 4.3156,
+              "wave_cpu_s": 3.5624,
+              "avg_busy_cores": 0.825
+            }
+          ]
+        },
+        "CHK_VOL_64.EXE": {
+          "total_procs": 8,
+          "total_cpu_s": 24.5782,
+          "total_read_mb": 71.83,
+          "total_write_mb": 13.35,
+          "peak_rss_mib": 330.5,
+          "waves": [
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0035,
+              "wave_wall_s": 3.1718,
+              "wave_cpu_s": 6.3438,
+              "avg_busy_cores": 2.0
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0036,
+              "wave_wall_s": 3.1538,
+              "wave_cpu_s": 6.25,
+              "avg_busy_cores": 1.982
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0035,
+              "wave_wall_s": 3.005,
+              "wave_cpu_s": 6.0156,
+              "avg_busy_cores": 2.002
+            },
+            {
+              "ranks": 2,
+              "spawn_ramp_s": 0.0035,
+              "wave_wall_s": 2.9824,
+              "wave_cpu_s": 5.9688,
+              "avg_busy_cores": 2.001
+            }
+          ]
+        },
+        "DEF_MESH3D_64.EXE": {
+          "total_procs": 8,
+          "total_cpu_s": 18.6562,
+          "total_read_mb": 6.32,
+          "total_write_mb": 21.77,
+          "peak_rss_mib": 49.3,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.285,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 1.096
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.0775,
+              "wave_cpu_s": 3.9531,
+              "avg_busy_cores": 0.969
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2804,
+              "wave_cpu_s": 0.2812,
+              "avg_busy_cores": 1.003
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.1036,
+              "wave_cpu_s": 4.0625,
+              "avg_busy_cores": 0.99
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3164,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.988
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.7484,
+              "wave_cpu_s": 4.6875,
+              "avg_busy_cores": 0.987
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3176,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.984
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.8031,
+              "wave_cpu_s": 4.7344,
+              "avg_busy_cores": 0.986
+            }
+          ]
+        },
+        "DEF_PRE_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 4.8124,
+          "total_read_mb": 185.0,
+          "total_write_mb": 51.44,
+          "peak_rss_mib": 143.8,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.3176,
+              "wave_cpu_s": 1.25,
+              "avg_busy_cores": 0.949
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.299,
+              "wave_cpu_s": 1.25,
+              "avg_busy_cores": 0.962
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2206,
+              "wave_cpu_s": 1.1562,
+              "avg_busy_cores": 0.947
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.205,
+              "wave_cpu_s": 1.1562,
+              "avg_busy_cores": 0.96
+            }
+          ]
+        },
+        "AMG_DXT_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 2.3126,
+          "total_read_mb": 69.09,
+          "total_write_mb": 97.57,
+          "peak_rss_mib": 72.8,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.1857,
+              "wave_cpu_s": 0.5625,
+              "avg_busy_cores": 0.134
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9492,
+              "wave_cpu_s": 0.5938,
+              "avg_busy_cores": 0.12
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9797,
+              "wave_cpu_s": 0.5938,
+              "avg_busy_cores": 0.119
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9474,
+              "wave_cpu_s": 0.5625,
+              "avg_busy_cores": 0.114
+            }
+          ]
+        }
+      }
+    },
+    {
+      "trial": "B3_Full_4P_PMOff",
+      "cores": 4,
+      "cpus": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "partial": false,
+      "pm": false,
+      "shm_mb": 52,
+      "key_info": {
+        "orig_nstep": 21,
+        "used_nstep": 3,
+        "tets_obj1": 53635
+      },
+      "wall_s": 300.0936,
+      "returncode": null,
+      "timed_out": true,
+      "job_cpu_s": 452.0938,
+      "job_avg_busy_cores": 1.507,
+      "job_total_procs": 283,
+      "total_io_read_mb": 841.61,
+      "total_io_write_mb": 493.16,
+      "deform_logs": {
+        "fem_s": 103,
+        "fem_runs": [
+          19,
+          24,
+          16,
+          28,
+          16
+        ],
+        "remesh_s": 126,
+        "remesh_runs": [
+          31,
+          31,
+          32,
+          32
+        ],
+        "remesh_count": 4,
+        "remesh_steps": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "observed_mpi_ranks": [
+          4
+        ],
+        "solving_time_sum_s": 0,
+        "solving_iter_lines": 0,
+        "positive_steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "step_count": 6,
+        "pm_fallback_count": 0,
+        "normal_stop": true,
+        "mpi_errors": []
+      },
+      "physics": {
+        "timed_out": true
+      },
+      "modules": {
+        "DEF_SIM_64.EXE": {
+          "total_procs": 20,
+          "total_cpu_s": 325.2343,
+          "total_read_mb": 65.38,
+          "total_write_mb": 135.41,
+          "peak_rss_mib": 645.7,
+          "waves": [
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0095,
+              "wave_wall_s": 16.4269,
+              "wave_cpu_s": 59.1562,
+              "avg_busy_cores": 3.601
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0102,
+              "wave_wall_s": 20.385,
+              "wave_cpu_s": 76.6562,
+              "avg_busy_cores": 3.76
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0089,
+              "wave_wall_s": 12.9976,
+              "wave_cpu_s": 47.125,
+              "avg_busy_cores": 3.626
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.009,
+              "wave_wall_s": 24.052,
+              "wave_cpu_s": 94.4219,
+              "avg_busy_cores": 3.926
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0093,
+              "wave_wall_s": 12.9398,
+              "wave_cpu_s": 47.875,
+              "avg_busy_cores": 3.7
+            }
+          ]
+        },
+        "DEF_AMG_64.EXE": {
+          "total_procs": 5,
+          "total_cpu_s": 21.7343,
+          "total_read_mb": 116.37,
+          "total_write_mb": 12.35,
+          "peak_rss_mib": 362.1,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.2891,
+              "wave_cpu_s": 4.9062,
+              "avg_busy_cores": 0.399
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.5335,
+              "wave_cpu_s": 5.0312,
+              "avg_busy_cores": 0.401
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 12.8143,
+              "wave_cpu_s": 4.8594,
+              "avg_busy_cores": 0.379
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 13.0101,
+              "wave_cpu_s": 5.0,
+              "avg_busy_cores": 0.384
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 2.9465,
+              "wave_cpu_s": 1.9375,
+              "avg_busy_cores": 0.658
+            }
+          ]
+        },
+        "DEF_REM_64.EXE": {
+          "total_procs": 16,
+          "total_cpu_s": 29.3281,
+          "total_read_mb": 289.76,
+          "total_write_mb": 115.55,
+          "peak_rss_mib": 102.4,
+          "waves": [
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0083,
+              "wave_wall_s": 4.1562,
+              "wave_cpu_s": 7.4688,
+              "avg_busy_cores": 1.797
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0087,
+              "wave_wall_s": 4.1757,
+              "wave_cpu_s": 7.6249,
+              "avg_busy_cores": 1.826
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0086,
+              "wave_wall_s": 5.0765,
+              "wave_cpu_s": 7.1719,
+              "avg_busy_cores": 1.413
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0085,
+              "wave_wall_s": 5.0595,
+              "wave_cpu_s": 7.0625,
+              "avg_busy_cores": 1.396
+            }
+          ]
+        },
+        "CHK_VOL_64.EXE": {
+          "total_procs": 16,
+          "total_cpu_s": 46.2187,
+          "total_read_mb": 71.82,
+          "total_write_mb": 13.34,
+          "peak_rss_mib": 302.1,
+          "waves": [
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0085,
+              "wave_wall_s": 2.942,
+              "wave_cpu_s": 11.7655,
+              "avg_busy_cores": 3.999
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0086,
+              "wave_wall_s": 2.9466,
+              "wave_cpu_s": 11.7657,
+              "avg_busy_cores": 3.993
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0086,
+              "wave_wall_s": 2.8307,
+              "wave_cpu_s": 11.3594,
+              "avg_busy_cores": 4.013
+            },
+            {
+              "ranks": 4,
+              "spawn_ramp_s": 0.0084,
+              "wave_wall_s": 2.8335,
+              "wave_cpu_s": 11.3281,
+              "avg_busy_cores": 3.998
+            }
+          ]
+        },
+        "DEF_MESH3D_64.EXE": {
+          "total_procs": 9,
+          "total_cpu_s": 18.5313,
+          "total_read_mb": 7.04,
+          "total_write_mb": 22.46,
+          "peak_rss_mib": 49.7,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2773,
+              "wave_cpu_s": 0.2969,
+              "avg_busy_cores": 1.071
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 3.9779,
+              "wave_cpu_s": 3.9688,
+              "avg_busy_cores": 0.998
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.2797,
+              "wave_cpu_s": 0.2812,
+              "avg_busy_cores": 1.005
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.0781,
+              "wave_cpu_s": 3.9844,
+              "avg_busy_cores": 0.977
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3158,
+              "wave_cpu_s": 0.3281,
+              "avg_busy_cores": 1.039
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.586,
+              "wave_cpu_s": 4.4844,
+              "avg_busy_cores": 0.978
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3161,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.989
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.6306,
+              "wave_cpu_s": 4.5625,
+              "avg_busy_cores": 0.985
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 0.3156,
+              "wave_cpu_s": 0.3125,
+              "avg_busy_cores": 0.99
+            }
+          ]
+        },
+        "DEF_PRE_64.EXE": {
+          "total_procs": 4,
+          "total_cpu_s": 4.7968,
+          "total_read_mb": 184.91,
+          "total_write_mb": 51.43,
+          "peak_rss_mib": 124.6,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.3062,
+              "wave_cpu_s": 1.2344,
+              "avg_busy_cores": 0.945
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.3141,
+              "wave_cpu_s": 1.2656,
+              "avg_busy_cores": 0.963
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2177,
+              "wave_cpu_s": 1.1562,
+              "avg_busy_cores": 0.949
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 1.2028,
+              "wave_cpu_s": 1.1406,
+              "avg_busy_cores": 0.948
+            }
+          ]
+        },
+        "AMG_DXT_64.EXE": {
+          "total_procs": 5,
+          "total_cpu_s": 2.7811,
+          "total_read_mb": 85.43,
+          "total_write_mb": 121.32,
+          "peak_rss_mib": 67.7,
+          "waves": [
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9277,
+              "wave_cpu_s": 0.5625,
+              "avg_busy_cores": 0.114
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.939,
+              "wave_cpu_s": 0.5781,
+              "avg_busy_cores": 0.117
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9854,
+              "wave_cpu_s": 0.5781,
+              "avg_busy_cores": 0.116
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 4.9507,
+              "wave_cpu_s": 0.5312,
+              "avg_busy_cores": 0.107
+            },
+            {
+              "ranks": 1,
+              "spawn_ramp_s": 0.0,
+              "wave_wall_s": 2.9352,
+              "wave_cpu_s": 0.5312,
+              "avg_busy_cores": 0.181
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

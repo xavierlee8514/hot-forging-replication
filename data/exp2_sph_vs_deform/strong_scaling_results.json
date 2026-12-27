@@ -1,0 +1,46 @@
+[
+  {
+    "threads": 1,
+    "rc": 0,
+    "cycles": 287,
+    "engine_elapsed_s": 70.09,
+    "wall_s": 196.841,
+    "cpu_s": 184.3594,
+    "avg_busy_cores": 0.937,
+    "speedup": 1.0,
+    "efficiency_pct": 100.0
+  },
+  {
+    "threads": 2,
+    "rc": 0,
+    "cycles": 287,
+    "engine_elapsed_s": 29.05,
+    "wall_s": 81.9492,
+    "cpu_s": 154.875,
+    "avg_busy_cores": 1.89,
+    "speedup": 2.402,
+    "efficiency_pct": 120.1
+  },
+  {
+    "threads": 4,
+    "rc": 0,
+    "cycles": 287,
+    "engine_elapsed_s": 15.63,
+    "wall_s": 43.7619,
+    "cpu_s": 159.8594,
+    "avg_busy_cores": 3.653,
+    "speedup": 4.498,
+    "efficiency_pct": 112.5
+  },
+  {
+    "threads": 8,
+    "rc": 0,
+    "cycles": 287,
+    "engine_elapsed_s": 12.01,
+    "wall_s": 32.8613,
+    "cpu_s": 217.8906,
+    "avg_busy_cores": 6.631,
+    "speedup": 5.99,
+    "efficiency_pct": 74.9
+  }
+]

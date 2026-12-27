@@ -1,0 +1,20 @@
+{
+  "source": "s2_cad_preform_closure.py, lines 452-465 and EXP3B-V3-FINAL-CLOSURE-VERDICT.md",
+  "eval_gap_mm": 6.0,
+  "press": {
+    "rated_force_tf": 1600,
+    "energy_max_kj": 160
+  },
+  "minimum": {
+    "force_at_gap6_tf": 400,
+    "boss_vol_cm3": 50,
+    "ke_rem_at_6mm_kj": 65
+  },
+  "maximum": {
+    "force_at_gap6_tf": 700,
+    "boss_roof_clr_mm": 16,
+    "flat_p95_tf": 22,
+    "gap_min_bdc_mm": 6.5
+  },
+  "rule": "Reject if any value falls outside its inclusive range."
+}
