@@ -130,7 +130,7 @@ The screening experiments enter this route at two different points. Stage~I repl
 \end{figure}
 
 \subsection{Construction and endpoint of the finishing reference}
-The DEFORM-3D reconstruction retained the accepted shapes from 1A, 1B and $S_2$, followed by the air-transfer geometry at the entrance to $S_3$. The upstream records list die reference temperatures of $250\,^\circ$C at 1A and $20\,^\circ$C at 1B and $S_2$. To establish a warm finishing entry, we kept the transferred geometry and orientation, added $180.994\,^\circ$C to the nodal temperature field and capped 976 nodes at $1,150\,^\circ$C. This raised the core median from $859.01$ to $1,040.00\,^\circ$C. The surface median was $973.91\,^\circ$C and both finishing dies were set to $250\,^\circ$C. The finishing calculation thus starts from a calibrated, spatially varying temperature field.
+The DEFORM-3D reconstruction retained the accepted shapes from 1A, 1B and $S_2$, followed by the air-transfer geometry at the entrance to $S_3$. The upstream records list die reference temperatures of $250\,^\circ$C at 1A and $20\,^\circ$C at 1B and $S_2$. To establish a warm finishing entry, we kept the transferred geometry and orientation, added $180.994\,^\circ$C to the nodal temperature field and capped 976 nodes at $1,150\,^\circ$C (archived in \texttt{s3\_deform\_trajectory\_readback.json}), yielding a spatially varying entry field spanning $900.206\text{--}1,150.0\,^\circ$C while both finishing dies were held at $250\,^\circ$C.
 
 Figure~\ref{fig:baseline}d follows the recorded closing stroke from a 53.116~mm gap to 1.4595~mm. At 6~mm the interpolated reference load is 578.09~tf. Over the remaining 4.54~mm the load rises to 1,548.16~tf. The coldest recorded temperature falls from $900.206\,^\circ$C to $780.804\,^\circ$C at a gap of 2.385~mm, then recovers to $786.568\,^\circ$C. The final maximum of $1,189.879\,^\circ$C occurs on the workpiece at the upper-die contact. These extrema track the thermal range across the workpiece as the flash chills and the stock deforms.
 
@@ -155,11 +155,10 @@ To test whether commercial solver wall-clock time could be slashed by moving fro
 \caption{Experiment 1: Cloud DEFORM-3D (\texttt{ecs.c9i.4xlarge}) Part~2 controlled benchmark across 3 steps and 2 remeshes ($T_{\max}=2.01844\text{ ms}$, terminal stroke $-19.6584\text{ mm}$).}
 \label{tab:exp1}
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrr@{}}
 \toprule
-Trial ID & Configuration & Wall (s) & Status & FEM / REM (s) & Busy Cores & Terminal Load (tf) \\
+Trial ID & Configuration & Wall (s) & Status & FEM/REM (s) & Busy Cores & Load (tf) \\
 \midrule
 \texttt{P2\_B0} & Partial 4P (no Defender excl.) & $>200.06$ & Timeout & $62+ / 66$ & $0.62\text{--}0.92$ & --- \\
 \texttt{P2\_B6} & Partial 4P + Defender excl. & $>200.06$ & Timeout & $59+ / 63$ & $0.68\text{--}0.93$ & --- \\
@@ -167,7 +166,7 @@ Trial ID & Configuration & Wall (s) & Status & FEM / REM (s) & Busy Cores & Term
 \texttt{P2\_B4} & Full 8P (PM=Off), no excl. & 182.20 & Done & 52 / 66 & 7.55--7.83 & 78.43 ($+0.04\%$) \\
 \texttt{P2\_B5} & Full 8P + excl. + 256M SHM & 182.57 & Done & 56 / 63 & 7.55--7.76 & 78.06 ($-0.43\%$) \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -191,17 +190,16 @@ Three local discretizations were compared (Table~\ref{tab:exp2}, archived in \te
 \caption{Experiment 2: Local 8-thread OpenCourant discretization benchmark vs.\ DEFORM $S_3$ gold reference (zero cloud cost, Intel i5-12450H; summary records in \texttt{exp2\_verdict\_summary.json}).}
 \label{tab:exp2}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrl}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.23\linewidth}rrr>{\raggedright\arraybackslash}X@{}}
 \toprule
-Run ID & Discretization & Size & 8T Wall (s) & Peak RAM & Blind-Audit Outcome \\
+Run ID & Discretization & Size & 8T (s) & RAM & Blind-Audit Outcome \\
 \midrule
 \texttt{run\_dx45\_ms2500} & Coarse SPH ($dx=4.5\text{ mm}$) & $15,108$ pts & 106.1 & 259 MB & Rejected (offset + damping, $432.7\text{ tf}$) \\
 \texttt{run\_tet4\_ms400} & Lagrangian ANP Tet4 (no remesh) & $45,388$ tets & 67.2 & 318 MB & Crashed after $4.79\text{ mm}$ travel \\
 \textbf{\texttt{run\_sph\_dx30\_exact}} & \textbf{SPH ($dx=3.0\text{ mm}$, Order=1)} & \textbf{51,688 pts} & \textbf{962.7} & \textbf{397 MB} & \textbf{Conditional Pass (2.54\% 7-pt MAPE)} \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -235,11 +233,10 @@ We next prescribed the recorded DEFORM displacement history to isolate the effec
 \caption{Experiment 2B results across 11 segments (10 remeshes, $584.95\text{ s}$ local wall time, zero cloud spend).}
 \label{tab:exp2b}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrl}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}rrl>{\raggedright\arraybackslash}X@{}}
 \toprule
-Physical Metric & Target / Gold Ref. & Exp.~2B Measured & Status & Root Cause \\
+Physical Metric & Target / Ref. & Exp.~2B Measured & Status & Root Cause \\
 \midrule
 Terminal die gap (mm) & $1.4595$ & $5.5411$ (stalled) & \textbf{FAIL} & 6/11 mass-error aborts; \texttt{SEG11} slivers ($\min Q=0.0$) \\
 Cumulative volume drift & $\le \pm 0.50\%$ & $-3.0437\%$ & \textbf{FAIL} & Post-iso \texttt{WindowedSinc} + clearance projection \\
@@ -248,7 +245,7 @@ Load at $\text{gap}=5.5411\text{ mm}$ & $610.84\text{ tf}$ & $990.32\text{ tf}$ 
 $-Y$ blind boss height & $32.356\text{ mm}$ & $25.105\text{ mm}$ ($-7.25\text{ mm}$) & \textbf{FAIL} & Premature stall before flash backpressure \\
 Thermal continuity & $T_{\min}\to 786.6\,^\circ\text{C}$ & $562.8\to 1040.0\,^\circ\text{C}$ & \textbf{FAIL} & Reversed \texttt{/INITEMP/1} columns reset $T$ \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 
 Remeshing extended tetrahedral travel from 4.79 to 16.96~mm, but six of the eleven segments ended on mass errors (Figure~\ref{fig:exp2b} and Table~\ref{tab:exp2b}). The corrected volume error improved from $-2.887\%$ at segment 6 to $-2.439\%$ at segment 7, then deteriorated to $-3.0447\%$ at segment 10. The separate final physics summary records $-3.0437\%$. At 6~mm the load already exceeded the reference by $31.7\%$. At the last successful mesh transfer the excess reached $62.1\%$. Zero-quality slivers then interrupted the segment 11 restart. These errors led us to retain implicit FEM for closure and use SPH earlier in the stroke.
@@ -348,19 +345,18 @@ Table~\ref{tab:exp3c} and Figure~\ref{fig:exp3c} show $4/4$ calibrated separatio
 \caption{Experiment 3C: Zero-DEFORM preforming control suite ($S_1\text{ analytic bar}\to S_2\text{ CAD}$, $dx=4.0\text{ mm}$, evaluated strictly at $\text{VTK gap}\ge 5.0\text{ mm}$ with CAD-normalized $\phi_r\ge 70\%$ and preform $E_{\text{rem}}/E_{\max}\ge 25\%$). All runs remained descending at $t_{\text{run}}$ (\texttt{stalled\_before\_tend=False}). $^{a}$Overweight run ended at $6.640\text{ mm}$ ($v_z=-244.9\text{ mm/s}$) before reaching $6.0\text{ mm}$; reported values are peak recorded force ($488.3\text{ tf}$) and run-end reserve energy ($31.73\text{ kJ}$, $19.8\%$) at $6.640\text{ mm}$.}
 \label{tab:exp3c}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrrrr}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrrr@{}}
 \toprule
-Case ID & Label $\to$ Pred. & $g_{\min}$ / VTK & $F_{\text{eval}}$ & $E_{\text{rem}}$ & $-Y$ Stem & $+X / -X$ Arms & $|\Delta V/V_0|$ & Imbal / $|E_{\text{err}}|$ \\
- & & (mm) & (tf) & (\%) & $\phi_{\text{stem}}$ (\%) & $\phi_{\pm X}$ (\%) & (\%) & (\%) \\
+Case ID & Label$\to$Pred. & $g_{\min}$/VTK & $F_{\text{eval}}$ & $E_{\text{rem}}$ & Stem & $\pm X$ Arms & $|\Delta V|$ & Imb./$|E_{\text{err}}|$ \\
+ & & (mm) & (tf) & (\%) & (\%) & (\%) & (\%) & (\%) \\
 \midrule
-\textbf{\texttt{POS\_S1\_VBAR\_GOOD}} & \textbf{PASS $\to$ PASS} & 2.90 / 7.27 & 364.7 & \textbf{38.3} & \textbf{74.4} & \textbf{93.1 / 92.7} & 0.036 & 0.64 / 0.23 \\
-\texttt{NEG\_UNDER\_M18} & REJ $\to$ REJ & 5.63 / 7.78 & 273.5 & 57.4 & \textbf{46.1} & 72.5 / 72.2 & 0.031 & 0.97 / 0.21 \\
-\texttt{NEG\_NO\_BEND\_STR} & REJ $\to$ REJ & 3.02 / 6.64 & 512.4 & 34.7 & \textbf{0.0} & 106.7 / 106.6 & 0.066 & 0.50 / 0.33 \\
-\texttt{NEG\_OVER\_P22}$^{a}$ & REJ $\to$ REJ & \textbf{6.64} / 8.27 & 488.3$^{a}$ & \textbf{19.8}$^{a}$ & 107.9 & 116.3 / 116.7 & 0.042 & 0.50 / 0.22 \\
+\textbf{\texttt{POS\_S1\_VBAR\_GOOD}} & \textbf{PASS$\to$PASS} & 2.90/7.27 & 364.7 & \textbf{38.3} & \textbf{74.4} & \textbf{93.1/92.7} & 0.036 & 0.64/0.23 \\
+\texttt{NEG\_UNDER\_M18} & REJ$\to$REJ & 5.63/7.78 & 273.5 & 57.4 & \textbf{46.1} & 72.5/72.2 & 0.031 & 0.97/0.21 \\
+\texttt{NEG\_NO\_BEND\_STR} & REJ$\to$REJ & 3.02/6.64 & 512.4 & 34.7 & \textbf{0.0} & 106.7/106.6 & 0.066 & 0.50/0.33 \\
+\texttt{NEG\_OVER\_P22}$^{a}$ & REJ$\to$REJ & \textbf{6.64}/8.27 & 488.3$^{a}$ & \textbf{19.8}$^{a}$ & 107.9 & 116.3/116.7 & 0.042 & 0.50/0.22 \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -380,19 +376,18 @@ In Experiment~3B~v3 ($S_2\to S_3$), we sampled the closed $S_2$ CAD pocket indep
 \caption{Experiment 3B~v3: Zero-DEFORM finishing control suite ($S_2\text{ CAD}\to S_3$, $dx=3.5\text{ mm}$, pre-locked gates at $\text{gap}=6.0\text{ mm}$, load 400--700~tf, boss volume $\ge50$~cm$^3$, roof clearance $\le16$~mm and $E_{\rm rem}\ge65$~kJ). The frozen rules also limit lateral thrust to 22~tf and minimum gap to 6.5~mm.}
 \label{tab:exp3b_v3}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrrrr}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrrrrrr@{}}
 \toprule
-Case ID & Label $\to$ Pred. & Wall & $g_{\min}$ / VTK & $F@6\text{mm}$ & Boss Vol / Clr & $E_{\text{rem}}$ & $|\Delta V/V_0|$ & AddM / Imbal \\
- & & (min) & (mm) & (tf) & ($\text{cm}^3$ / mm) & (kJ) & (\%) & (\%) \\
+Case ID & Label$\to$Pred. & Wall & $g_{\min}$/VTK & $F@6$ & Boss/Clr & $E_{\text{rem}}$ & $|\Delta V|$ & AddM/Imb. \\
+ & & (min) & (mm) & (tf) & ($\text{cm}^3$/mm) & (kJ) & (\%) & (\%) \\
 \midrule
-\textbf{\texttt{POS\_S2\_GOOD}} & \textbf{PASS $\to$ PASS} & 14.4 & 1.48 / 5.91 & \textbf{481.8} & \textbf{72.2 / 8.8} & \textbf{101.0} & 0.0525 & 0.0308 / 1.88 \\
-\texttt{NEG\_UNDER\_M18} & REJ $\to$ REJ & 10.8 & 2.42 / 6.08 & \textbf{293.8} & \textbf{38.4} / 14.7 & 132.3 & 0.0360 & 0.0000 / 3.34 \\
-\texttt{NEG\_MISPL\_Y18} & REJ $\to$ REJ & 20.7 & 2.48 / 5.92 & \textbf{940.6} & \textbf{37.6 / 19.9} & \textbf{59.8} & 0.0659 & 0.1341 / 0.90 \\
-\texttt{NEG\_OVER\_P22} & REJ $\to$ REJ & 27.1 & 3.79 / 5.91 & \textbf{865.0} & 122.1 / 0.8 & \textbf{33.8} & 0.0673 & 0.0791 / 1.24 \\
+\textbf{\texttt{POS\_S2\_GOOD}} & \textbf{PASS$\to$PASS} & 14.4 & 1.48/5.91 & \textbf{481.8} & \textbf{72.2/8.8} & \textbf{101.0} & 0.0525 & 0.031/1.88 \\
+\texttt{NEG\_UNDER\_M18} & REJ$\to$REJ & 10.8 & 2.42/6.08 & \textbf{293.8} & \textbf{38.4}/14.7 & 132.3 & 0.0360 & 0.000/3.34 \\
+\texttt{NEG\_MISPL\_Y18} & REJ$\to$REJ & 20.7 & 2.48/5.92 & \textbf{940.6} & \textbf{37.6/19.9} & \textbf{59.8} & 0.0659 & 0.134/0.90 \\
+\texttt{NEG\_OVER\_P22} & REJ$\to$REJ & 27.1 & 3.79/5.91 & \textbf{865.0} & 122.1/0.8 & \textbf{33.8} & 0.0673 & 0.079/1.24 \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 
 \begin{figure}[!htbp]
