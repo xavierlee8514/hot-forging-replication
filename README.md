@@ -1,37 +1,47 @@
-# Hot forging of an asymmetric valve body
+# Zero-oracle screening for hot forging
 
-![Finish forging with four particle projections](paper/figures/fig6_exp3b_v3_s2_to_s3.png)
+**Zheming Li** (1) and **Zewei Li** (1,2,\*)
 
-[Preforming](paper/figures/fig7_exp3c_s1_to_s2.png) · [Upper preforming die](geometry/S2_UP_clean.stl) · [Lower preforming die](geometry/S2_LO_clean.stl) · [Upper finishing die](geometry/UPPER_clean.stl) · [Lower finishing die](geometry/LOWER_clean.stl)
+1. Shouning Jiuding Machinery Co., Ltd., Ningde, Fujian, China
+2. Faculty of Business Administration, University of Macau, Macau SAR, China
 
-[Reproduction details](REPRODUCIBILITY.md)
+\* Corresponding author
 
-The offline replay uses archived solver traces and eight particle snapshots to reproduce the load comparison and the screening decisions for preforming and finishing. It runs without a DEFORM license. A new commercial reference simulation requires a separately licensed solver and the original project.
+[Read the paper](paper/main.pdf) · [Explore the industrial baseline](baseline/README.md) · [Replay the experiments](REPRODUCIBILITY.md) · [GitHub repository](https://github.com/xavierlee8514/hot-forging-replication)
 
-## Run from a clean checkout
+The study asks which stock and placement errors can be detected before the final thin-flash stage of forging an asymmetric three-way valve body. Two independent smoothed particle hydrodynamics (SPH) screens use CAD geometry and press ratings to evaluate bulk filling at die gaps of at least 5 mm. A pass advances the candidate to coupled DEFORM-3D verification.
 
-Use CPython 3.12 (tested on 3.12.2). On Windows replace .venv/bin/python with .venv/Scripts/python.exe. Only dependency installation needs network access.
+## From round bar to valve body
+
+The [four-station animation](baseline/animations/full_4stage_1A_1B_S2_S3.mp4) follows upsetting, V-bending, closed-die preforming and finishing. Compare the [cold forging](baseline/deform_renders/s3_cold_top_isometric.png) with the [hot temperature field](baseline/deform_renders/s3_hot_temperature_field.png). In [Figure 2](paper/figures/fig2_baseline_part_and_deform.pdf), the central 90 mm of the junction accounts for 42.1% of the sealed finishing cavity.
+
+The [baseline index](baseline/README.md) links all [13 STEP models](baseline/cad_step/), [five MP4s](baseline/animations/), [five PNGs](baseline/deform_renders/) and [two JSON readbacks](baseline/data/). The industrial route starts with Ø90 × 215 mm round stock. The two screening suites start independently and retain their original experiment IDs.
+
+| Manufacturing stage | Nominal input and three fault controls | Result against designed labels |
+| --- | --- | --- |
+| [I · Preforming, S1 → S2](paper/figures/fig7_stage1_preform_s1_to_s2.pdf) · Exp. 3C | Analytical Ø85 × 250 mm V-bent bar, underweight bar, straight bar, overweight bar | **Conditional Pass**. Thresholds calibrated on these four cases separate all four. |
+| [II · Finishing, S2 → S3](paper/figures/fig8_stage2_finish_s2_to_s3.pdf) · Exp. 3B v3 | CAD-derived S2 preform, underweight preform, 18 mm offset, overweight preform | **4/4 agreement** with [pre-locked limits](data/exp3b_v3_s2_to_s3/exp3b_v3_frozen_gates.json). |
+
+[![Preforming and finishing reference geometry with the S3 trajectory](paper/figures/fig2_baseline_part_and_deform.png)](paper/figures/fig2_baseline_part_and_deform.pdf)
+
+The [simulation surfaces](geometry/) are available as NPZ arrays and STL meshes. Inspect the [upper S2](geometry/S2_UP_clean.stl), [lower S2](geometry/S2_LO_clean.stl), [upper S3](geometry/UPPER_clean.stl) and [lower S3](geometry/LOWER_clean.stl) dies alongside the solid STEP models.
+
+## Local replay
+
+Use Python 3.12 in a writable checkout. Run the commands from the repository root. The following commands run offline after dependency installation.
 
 ~~~sh
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -B scripts/replay.py
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tests -v
+python -B src/rd_preflight_gate.py --script src/l1_sph_scrap_screener.py
+python -B data/synthetic_demo/demo.py
+python -B scripts/reproduce_all_figures.py
 ~~~
 
-The runner regenerates figures and paired loads before running the tests. It stops on the first failing command. Repeated runs replace generated files. Use a writable checkout.
+After installation, [the single-command runner](scripts/replay.py) executes the same checks with `python -B scripts/replay.py`. It stops on the first failing command.
 
-## Expected outputs
+The [synthetic example](data/synthetic_demo/demo.py) integrates a 2,000 mm³ half-cavity and checks opposite decisions at 80% and 50% fill. The figure script regenerates [eight figures](paper/figures/) as PDF, SVG and 600 dpi PNG. PyMuPDF checks for clipped or overlapping text and enforces an effective minimum of 8.0 pt at manuscript width, raised to 8.2 pt for Figures 7 and 8.
 
-| Question | Records under data/ | Expected result |
-|---|---|---|
-| Where does scaling stall? | exp1_deform_ipc | Fig. 2 separates remeshing and FEM time |
-| How closely do the loads agree? | exp2_sph_vs_deform | Fig. 3, seven pairs, 2.5419% MAPE |
-| What failed during restart? | exp2b_remesh_failure | Fig. 4, ten segments plus failed restart |
-| Which costs were projected? | exp3_pipeline_and_v2_oval | Fig. 5, measured inputs and campaign estimates |
-| Can the recorded decisions be recovered? | exp3b_v3_s2_to_s3 and exp3c_s1_to_s2 | Figs. 6–7, one pass and three rejects per stage |
+The script validates the [seven paired loads](data/exp2_sph_vs_deform/exp2_paired_comparison.csv) read-only. Interpolation across 6–18 mm gives **2.5419% mean absolute percentage error**. The [original verdict](data/exp2_sph_vs_deform/exp2_verdict_summary.json) records 1.94% separately. The [replay guide](REPRODUCIBILITY.md) explains both timing baselines, source records and the distinction between calibrated and pre-locked checks.
 
-[Figure 1](paper/figures/fig1_architecture.pdf) describes the workflow. [All figures](paper/figures) are available in PDF, SVG and PNG. The seven [paired loads](data/exp2_sph_vs_deform/exp2_paired_comparison.csv) use 18 to 6 mm in 2 mm steps. The mean of the seven absolute percentage errors is 2.5419%.
-
-## Geometry and units
-
-The [four die meshes](geometry) are supplied in NPZ and STL. Each case snapshot contains XYZ coordinates in mm, density in solver units, the frame ID and the initial and sampled gaps in mm. Figures 6 and 7 use XY projections colored by Z.
+Offline replay uses archived observations. New simulations require solver installations and prepared inputs. OpenCourant and its converter are external AGPL-3.0 dependencies. DEFORM-3D requires a separate license. Solver executables and commercial solver databases are excluded.

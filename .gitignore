@@ -11,8 +11,6 @@ paper/*.fdb_latexmk
 .venv/
 .env*
 *.pem
-*.key
-*.db
 *.rad
 *.out
 *.log
@@ -21,3 +19,6 @@ paper/*.fdb_latexmk
 *.prt
 *.ssh
 *.pfx
+*.[dD][bB]
+*.[kK][eE][yY]
+!baseline/cad_step/*.step

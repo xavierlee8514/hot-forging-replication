@@ -57,6 +57,22 @@ class L1SphScrapScreenerTests(unittest.TestCase):
                 result = screener.evaluate_screening_gates(metrics, {**press, key: value}, {})
                 self.assertFalse(result["conservation_pass"])
 
+        # Non-finite / non-numeric regional metrics must also fail closed as INVALID_NUMERICAL_RUN
+        region_cfg = [{"name": "critical_boss", "min_fill_ratio": 0.70, "max_roof_clearance_ratio": 0.50}]
+        for bad_val in (None, float("nan"), float("inf"), -float("inf"), "1", True):
+            with self.subTest(region_fill_ratio=bad_val):
+                m_bad = self._base_healthy_metrics(480, 100)
+                m_bad["regions"] = {"critical_boss": {"region_fill_ratio": bad_val, "roof_clearance_ratio": 0.25}}
+                res = screener.evaluate_screening_gates(m_bad, press, {}, region_cfg)
+                self.assertEqual(res["verdict"], "INVALID_NUMERICAL_RUN")
+                self.assertFalse(res["conservation_pass"])
+        # Missing configured region must also fail closed
+        m_missing = self._base_healthy_metrics(480, 100)
+        m_missing["regions"] = {}
+        res_missing = screener.evaluate_screening_gates(m_missing, press, {}, region_cfg)
+        self.assertEqual(res_missing["verdict"], "INVALID_NUMERICAL_RUN")
+        self.assertFalse(res_missing["conservation_pass"])
+
     def test_penultimate_reversal(self):
         result = screener.truncate_at_bdc(np.arange(3), np.array([8, 6, 7]), np.array([-1, 0, 1]))
         self.assertTrue(result["stalled_before_tend"])
@@ -80,6 +96,16 @@ class L1SphScrapScreenerTests(unittest.TestCase):
         with patch.object(screener, "raycast_die_z_envelope", side_effect=[upper,np.zeros(16)]):
             with self.assertRaises(ValueError):
                 screener.compute_region_cad_volumes(*args, grid_step_mm=5)
+        # Single-component border-only exterior ring gutter with empty center must also raise ValueError
+        ring = np.array([
+            10., 10., 10., 10.,
+            10.,  0.,  0., 10.,
+            10.,  0.,  0., 10.,
+            10., 10., 10., 10.,
+        ])
+        with patch.object(screener, "raycast_die_z_envelope", side_effect=[ring, np.zeros(16)]):
+            with self.assertRaises(ValueError):
+                screener.compute_region_cad_volumes(*args, grid_step_mm=5)
 
     def test_clearance_exhaustion(self):
         from unittest.mock import patch
@@ -94,8 +120,10 @@ class L1SphScrapScreenerTests(unittest.TestCase):
         # M_eff = 2 * E_max / v0^2
         m_eff = screener.compute_flywheel_mass_mg(160.0, 550.0)
         self.assertAlmostEqual(m_eff, 1057.85124, places=4)
-        with self.assertRaises(ValueError):
-            screener.compute_flywheel_mass_mg(-10.0, 500.0)
+        for bad_e, bad_v in ((-10.0, 500.0), (160.0, 0.0), (float("nan"), 550.0), (160.0, float("inf")), (True, 550.0)):
+            with self.subTest(bad_e=bad_e, bad_v=bad_v):
+                with self.assertRaises(ValueError):
+                    screener.compute_flywheel_mass_mg(bad_e, bad_v)
 
         # L-085: commercial solver files strictly blocked
         for bad in ("step_100.KEY", "finish.DB", "s3-media-readback.json"):

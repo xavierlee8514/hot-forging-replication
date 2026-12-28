@@ -32,11 +32,19 @@ EXPLICIT_MIN_EVAL_GAP_MM = 5.0
 GRAVITY_N_PER_TF = 9806.65
 
 
+def _is_finite_number(value: Any) -> bool:
+    return isinstance(value, (int, float, np.integer, np.floating)) and not isinstance(value, bool) and math.isfinite(float(value))
+
+
 def compute_flywheel_mass_mg(energy_max_kj: float, v0_mm_s: float) -> float:
     """Compute equivalent translational flywheel mass M_eff (Mg) = 2 * E_max / v0^2."""
-    if energy_max_kj <= 0.0 or v0_mm_s <= 0.0:
-        raise ValueError("Press energy_max_kj and v0_mm_s must be positive.")
-    return (2.0 * float(energy_max_kj) * 1e6) / (float(v0_mm_s) ** 2)
+    if not _is_finite_number(energy_max_kj) or not _is_finite_number(v0_mm_s):
+        raise ValueError("Press energy_max_kj and v0_mm_s must be finite positive numbers.")
+    e_val = float(energy_max_kj)
+    v_val = float(v0_mm_s)
+    if e_val <= 0.0 or v_val <= 0.0:
+        raise ValueError("Press energy_max_kj and v0_mm_s must be finite positive numbers.")
+    return (2.0 * e_val * 1e6) / (v_val ** 2)
 
 
 def validate_no_oracle_inputs(paths: list[str | Path]) -> None:
@@ -144,12 +152,11 @@ def evaluate_screening_gates(
         "gap_min_bdc_mm",
     )
 
-    def finite(value):
-        return isinstance(value, (int, float, np.integer, np.floating)) and not isinstance(value, bool) and math.isfinite(value)
+    finite = _is_finite_number
 
     invalid = [key for key in required if not finite(metrics.get(key))]
     for key in ("rated_force_tf", "energy_max_kj"):
-        if not finite(press_cfg.get(key)) or press_cfg[key] <= 0:
+        if not finite(press_cfg.get(key)) or float(press_cfg[key]) <= 0:
             invalid.append(key)
     if not invalid and not float(metrics["starter_warn343_penetrations"]).is_integer():
         invalid.append("starter_warn343_penetrations")
@@ -157,15 +164,22 @@ def evaluate_screening_gates(
     if lateral_key in metrics or gate_cfg.get("enforce_lateral_hard_gate"):
         if not finite(metrics.get(lateral_key)):
             invalid.append(lateral_key)
+    regions_map = metrics.get("regions")
     for region in region_cfgs or []:
         name = str(region["name"])
-        values = metrics.get("regions", {}).get(name, {})
-        for limit, key in (("min_vol_frac", "vol_frac_of_cavity"),
-                           ("max_roof_clearance_ratio", "roof_clearance_ratio")):
-            if limit == "min_vol_frac" and "min_fill_ratio" in region:
-                continue
-            if limit in region and not finite(values.get(key)):
-                invalid.append(f"{name}.{key}")
+        values = regions_map.get(name) if isinstance(regions_map, dict) else None
+        if not isinstance(values, dict):
+            invalid.append(f"{name}.missing")
+            continue
+        if "min_fill_ratio" in region:
+            if not finite(values.get("region_fill_ratio")):
+                invalid.append(f"{name}.region_fill_ratio")
+        elif "min_vol_frac" in region or "vol_frac_of_cavity" in values:
+            if not finite(values.get("vol_frac_of_cavity")):
+                invalid.append(f"{name}.vol_frac_of_cavity")
+        if "max_roof_clearance_ratio" in region or "roof_clearance_ratio" in values:
+            if not finite(values.get("roof_clearance_ratio")):
+                invalid.append(f"{name}.roof_clearance_ratio")
     if invalid:
         return {"verdict": "INVALID_NUMERICAL_RUN", "conservation_pass": False,
                 "conservation_failures": invalid, "reasons": invalid, "advisories": []}
@@ -243,17 +257,19 @@ def evaluate_screening_gates(
     region_metrics = metrics.get("regions", {})
     for reg in region_cfgs or []:
         rname = str(reg["name"])
-        rm = region_metrics.get(rname, {})
-        vol_frac = float(rm.get("vol_frac_of_cavity", 1.0))
-        clr_ratio = float(rm.get("roof_clearance_ratio", 0.0))
+        rm = region_metrics[rname]
         if "min_fill_ratio" in reg:
-            ratio = rm.get("region_fill_ratio")
-            if ratio is None or not math.isfinite(float(ratio)) or float(ratio) < float(reg["min_fill_ratio"]):
-                reasons.append(f"REGION_STARVATION[{rname}](region_fill_ratio={ratio}, minimum={reg['min_fill_ratio']})")
-        elif vol_frac < float(reg.get("min_vol_frac", 0.0)):
-            reasons.append(f"REGION_STARVATION[{rname}](vol_frac={vol_frac:.4f})")
-        if clr_ratio > float(reg.get("max_roof_clearance_ratio", 1.0)):
-            reasons.append(f"REGION_STARVATION[{rname}](roof_clearance_ratio={clr_ratio:.4f})")
+            ratio = float(rm["region_fill_ratio"])
+            if ratio < float(reg["min_fill_ratio"]):
+                reasons.append(f"REGION_STARVATION[{rname}](region_fill_ratio={ratio:.4f}, minimum={reg['min_fill_ratio']})")
+        elif "min_vol_frac" in reg:
+            vol_frac = float(rm["vol_frac_of_cavity"])
+            if vol_frac < float(reg["min_vol_frac"]):
+                reasons.append(f"REGION_STARVATION[{rname}](vol_frac={vol_frac:.4f})")
+        if "max_roof_clearance_ratio" in reg:
+            clr_ratio = float(rm["roof_clearance_ratio"])
+            if clr_ratio > float(reg["max_roof_clearance_ratio"]):
+                reasons.append(f"REGION_STARVATION[{rname}](roof_clearance_ratio={clr_ratio:.4f})")
 
 
     # 4. Lateral thrust (L-087: diagnostic advisory by default; optional hard gate if explicitly requested)
@@ -372,6 +388,10 @@ def compute_region_cad_volumes(up_v, up_f, lo_v, lo_f, critical_regions,
             valid_2d = lbl == best_id
         else:
             raise ValueError("Multiple open gutters without an enclosed cavity")
+    elif n_lbl == 1:
+        border_ids = set(lbl[0, :]) | set(lbl[-1, :]) | set(lbl[:, 0]) | set(lbl[:, -1])
+        if 1 in border_ids and not np.all(valid_2d):
+            raise ValueError("Border-only exterior gutter without an enclosed inner cavity")
     elif n_lbl == 0:
         raise ValueError("No cavity above minimum thickness")
     valid = valid_2d.ravel()

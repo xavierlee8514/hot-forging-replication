@@ -1,0 +1,6 @@
+*.step binary
+*.mp4 binary
+*.png binary
+*.npz binary
+*.pdf binary
+*.stl binary

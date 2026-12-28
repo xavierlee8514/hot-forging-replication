@@ -1,0 +1,55 @@
+{
+  "source_scope": "Experiment verdicts transcribed from the research archive. Review dates and decisions are retained. Internal session identifiers are omitted.",
+  "reviews": [
+    {
+      "source": "EXP1-C9I-FINAL-VERDICT.md",
+      "reviewer": "Carbon",
+      "date": "2026-12-25",
+      "decision": "Scaling diagnosis accepted",
+      "summary": "Isolated the serial remeshing limit from CPU scaling."
+    },
+    {
+      "source": "EXP2-OPENCOURANT-FINAL-VERDICT.md",
+      "reviewer": "Carbon",
+      "date": "2026-12-25",
+      "decision": "CONDITIONAL PASS",
+      "summary": "Bulk load screening accepted. Terminal flash and boss filling require coupled verification."
+    },
+    {
+      "source": "EXP2B-OPEN-REPLACEMENT-VERDICT.md",
+      "reviewer": "Carbon",
+      "date": "2026-12-25",
+      "decision": "FAIL",
+      "summary": "Stop external Tet4 remeshing after temperature resets and volume loss."
+    },
+    {
+      "source": "EXP3-E2E-PIPELINE-VERDICT.md",
+      "reviewer": "Carbon",
+      "date": "2026-12-25",
+      "decision": "CONDITIONAL PASS",
+      "summary": "Reference-assisted pipeline timing with prescribed motion."
+    },
+    {
+      "source": "EXP3B-ZERO-DEFORM-SCRAP-VERDICT.md",
+      "reviewer": "Neon",
+      "date": "2026-12-25",
+      "decision": "CONDITIONAL PASS",
+      "summary": "Oval controls all rejected. Positive control required."
+    },
+    {
+      "source": "EXP3B-V3-FINAL-CLOSURE-VERDICT.md",
+      "reviewer": "Neon",
+      "date": "2026-12-26",
+      "decision": "PASS",
+      "summary": "Pre-run approval and four CAD controls reviewed."
+    },
+    {
+      "source": "EXP3C-S1-TO-S2-PREFORM-CLOSURE-VERDICT.md",
+      "reviewer": "Astra",
+      "date": "2026-12-26",
+      "decision": "CONDITIONAL PASS",
+      "summary": "Preform controls calibrated after initial run. V4.3.0 signed off separately.",
+      "date_basis": "Local verdict modification date (Asia/Shanghai). Signature time absent from verdict."
+    }
+  ]
+}

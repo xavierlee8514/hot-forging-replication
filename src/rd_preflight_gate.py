@@ -10,7 +10,7 @@ import sys
 FORBIDDEN_ORACLE_PATTERNS = [
     ("commercial_key_input", re.compile(r"['\"][^'\"]*\.KEY['\"]", re.IGNORECASE)),
     ("commercial_db_input", re.compile(r"['\"][^'\"]*\.DB['\"]", re.IGNORECASE)),
-    ("commercial_readback_json", re.compile(r"media-readback\.json|s3-media-readback", re.IGNORECASE)),
+    ("commercial_readback_json", re.compile(r"readback\.json|s3-media-readback", re.IGNORECASE)),
 ]
 
 FORBIDDEN_MESH_DEP_GATES = [
@@ -28,12 +28,9 @@ def scan_script(script_path: Path) -> dict[str, object]:
     mesh_gate_hits = []
     # Use Python tokenizer so docstrings & comments never false-trigger, while EVERY executable string/code line is scanned!
     prev_toktype = tokenize.INDENT
-    last_col = 0
     code_lines: dict[int, list[str]] = {}
     for tok in tokenize.generate_tokens(io.StringIO(src).readline):
-        ttype, tstr, (sline, scol), _, raw_line = tok
-        if "preflight: allow" in raw_line:
-            continue
+        ttype, tstr, (sline, _), _, _ = tok
         if ttype == tokenize.COMMENT:
             continue
         # Skip standalone string literals (docstrings)
@@ -79,10 +76,17 @@ def scan_suite(suite_root: Path, *, deck: Path | None = None) -> dict[str, objec
         txt_out = st_out.read_text(encoding="ascii", errors="ignore").upper() if st_out.is_file() else ""
         n_err = max(len(re.findall(r"ERROR ID\s*:", txt_out)),
                     max(map(int, re.findall(r"(\d+)\s+ERROR\(S\)", txt_out)), default=0))
+        is_engine_log = bool(re.search(r"\b(?:OPENCOURANT|OPENRADIOSS|RADIOSS)\s+ENGINE\b|\bENGINE\s+RUNNING\b", txt_out))
+        has_starter_marker = bool(
+            re.search(
+                r"\b(?:OPENCOURANT|OPENRADIOSS|RADIOSS)\s+STARTER\b|\bSTARTER\s+RUNNING\b|\bSTARTER\b[^\n]*\bSUMMARY\b",
+                txt_out,
+            )
+        )
         normal = re.search(r"\bNORMAL TERMINATION\b", txt_out)
         summary = re.search(r"\bSTARTER\b[^\n]*\bSUMMARY\b|ERROR\(S\) SUMMARY|\d+\s+WARNING\(S\)", txt_out)
         zero_errors = re.search(r"\b0\s+ERROR\(S\)", txt_out)
-        complete = bool(normal or (summary and zero_errors))
+        complete = bool(has_starter_marker and not is_engine_log and zero_errors and (normal or summary))
         if re.search(r"\b(?:ABNORMAL TERMINATION|FATAL ERROR|NOT NORMAL TERMINATION|TERMINATION WITH ERROR)", txt_out):
             complete = False
         n_w343 = len(re.findall(r"WARNING ID\s*:\s*343", txt_out))
