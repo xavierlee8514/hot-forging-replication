@@ -29,7 +29,7 @@
 \renewcommand{\arraystretch}{1.18}
 \emergencystretch=1.5em
 
-\title{\vspace{-1.2em}\textbf{Zero-Oracle Dual-Stage Bulk Scrap Screening for Closed-Die Hot Forging Using Open-Source SPH with Autonomous Flywheel Dynamics and Translation-Invariant CAD Cavity Normalization}}
+\title{\vspace{-1.2em}\textbf{Zero-Oracle Dual-Stage Bulk Scrap Screening for Closed-Die Hot Forging}\\[0.35em]{\large Open-Source SPH with Autonomous Flywheel Dynamics and CAD Cavity Normalization}}
 
 \author{
   \textbf{Zheming Li}$^{1}$ \quad and \quad \textbf{Zewei Li}$^{1,2,*}$ \\[0.45em]
@@ -53,6 +53,9 @@ We therefore screen gross defects at gaps of at least 5~mm. The screen uses CAD 
 
 \vspace{0.35em}
 \noindent\textbf{Keywords:} Closed-die hot forging; Smoothed Particle Hydrodynamics (SPH); Zero-oracle screening; Autonomous flywheel dynamics; OpenCourant/OpenRadioss; Negative results; Reproducible computational mechanics.
+
+\vspace{0.25em}
+\noindent\textbf{Code, Baseline CAD/Animations \& Data:} \url{https://github.com/xavierlee8514/hot-forging-replication}
 \end{abstract}
 \noindent\rule{\textwidth}{0.6pt}
 
@@ -431,7 +434,7 @@ The valve body makes early screening possible because errors in material distrib
 The seven paired loads at 6--18~mm gave $2.54\%$ MAPE, but the SPH peak was less than half the recorded DEFORM peak. This contrast sets the division of work. The particle calculation screens gross defects and the coupled calculation resolves the final stroke. With one survivor, the estimated finishing speedup rises from $1.05\times$ for one candidate to $13.36\times$ for 20 against the 115~min baseline.
 
 \paragraph{Reproducibility and data availability.}
-The \href{https://github.com/xavierlee8514/hot-forging-replication}{\textcolor{engrblue}{GitHub replication package}} provides the data and code for all eight figures. Its \texttt{baseline/} directory contains 13 STEP models, five MP4 animations, five PNG views and inspection diagrams, and two JSON readbacks. The geometry file supplies the closed volumes. The trajectory file preserves all saved frames and separately identifies supplementary mesh, fill and boss measurements.
+The full replication package---including all source code, benchmark data, baseline STEP models, DEFORM animations, and figure scripts---is publicly archived at \url{https://github.com/xavierlee8514/hot-forging-replication}. Its \texttt{baseline/} directory contains 13 STEP models, five MP4 animations, five PNG views and inspection diagrams, and two JSON readbacks. The geometry file supplies the closed volumes. The trajectory file preserves all saved frames and separately identifies supplementary mesh, fill and boss measurements.
 
 Running \texttt{python -B scripts/reproduce\_all\_figures.py} rebuilds all eight figures in manuscript order as PDF, editable-text SVG and 600~dpi PNG. It checks text bounds, overlap and a minimum effective font size of 8.0~pt at the printed width (8.2~pt for the two stage figures). It also validates the archived seven-row comparison in read-only mode. The measurements, snapshots and frozen thresholds under \texttt{data/} support offline replay. The \texttt{tests/} suite checks conservation, input validation and frame selection. The synthetic example exercises the CAD integrator. Solver reruns require a separate OpenCourant/OpenRadioss installation or a licensed DEFORM-3D environment and the corresponding solver setup. The archive contains no commercial solver databases.
 
